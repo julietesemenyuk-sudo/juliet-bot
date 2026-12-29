@@ -91,7 +91,7 @@ client.on('message')
 | GET | `/qr` | דף QR לסריקה |
 | GET | `/reset-session` | מחיקת סשן + restart |
 
-### מאובטחים (`?pass=juliet2026`)
+### מאובטחים (התחברות ב-`/login`, cookie)
 | Method | Path | תיאור |
 |--------|------|--------|
 | GET | `/crm` | ממשק CRM |
@@ -161,7 +161,7 @@ JULIET-AI-V2/
 
 | משתנה | ערך | חובה? |
 |-------|-----|-------|
-| `CRM_PASSWORD` | juliet2026 | כן |
+| `CRM_PASSWORD` | מוגדר ב-Railway בלבד | כן |
 | `ANTHROPIC_API_KEY` | sk-... | כן (Claude AI) |
 | `GITHUB_TOKEN` | ghp_... | לגיבוי אוטומטי |
 | `GITHUB_REPO` | julietesemenyuk-sudo/juliet-bot | לגיבוי |

@@ -12,7 +12,7 @@
 | קובץ | תפקיד |
 |------|--------|
 | `juliet-menu-bot.js` | בוט וואטסאפ + HTTP server (Node.js) |
-| `crm.html` | ממשק CRM — מוגש ב-`/crm?pass=juliet2026` |
+| `crm.html` | ממשק CRM — מוגש ב-`/crm` |
 | `PROJECT_MEMORY.md` | **קרא תמיד לפני עבודה** — סטטוס + משימות |
 | `CRM_ARCHITECTURE.md` | **קרא תמיד לפני עבודה** — ארכיטקטורה מלאה |
 
@@ -26,7 +26,7 @@
 ### 2. סביבה
 - **Production:** Railway — `https://juliet-bot-production.up.railway.app`
 - **נתונים:** Railway Volume ב-`/data/customers.json`
-- **סיסמה:** `juliet2026`
+- **סיסמה:** משתנה `CRM_PASSWORD` ב-Railway בלבד
 - **Timezone:** Israel (UTC+3)
 
 ### 3. כללי קוד
@@ -73,4 +73,4 @@
 - לוגיקת `client.on('ready')` — מכיל jobs קריטיים
 - `startReminderJob()` — חלון תזכורות 10:00–20:00
 - `LocalAuth dataPath: '/data/.wwebjs_auth'` — נתיב סשן Railway
-- `CRM_PASS = process.env.CRM_PASSWORD || 'juliet2026'`
+- `CRM_PASS = process.env.CRM_PASSWORD` — חובה, אין ברירת מחדל
