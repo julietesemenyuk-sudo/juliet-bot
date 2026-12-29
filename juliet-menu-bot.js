@@ -108,7 +108,7 @@ if (IS_RAILWAY) {
       if (match && !announced) {
         announced = true;
         publicTunnelUrl = match[0];
-        const crmUrl = publicTunnelUrl + '/crm?pass=juliet2026';
+        const crmUrl = publicTunnelUrl + '/crm';
         fs.writeFileSync(path.join(__dirname, 'tunnel-url.txt'), publicTunnelUrl);
         console.log(`\n🌐 Cloudflare Tunnel פעיל: ${publicTunnelUrl}`);
         console.log(`📱 CRM: ${crmUrl}\n`);
@@ -313,7 +313,9 @@ function scheduleAIFollowup(from, name, service) {
 
 // ── שרת CRM — נגיש מכל מקום ────────────────────────────────
 const CRM_HTML = path.join(__dirname, 'crm.html');
-const CRM_PASS = process.env.CRM_PASSWORD || 'juliet2026';
+// הסיסמה מוגדרת רק ב-Railway (CRM_PASSWORD). בלעדיה הכניסה ל-CRM חסומה.
+const CRM_PASS = process.env.CRM_PASSWORD || '';
+if (!CRM_PASS) console.error('⚠️ CRM_PASSWORD לא מוגדר — הכניסה ל-CRM חסומה');
 let currentQR = null; // שמירת ה-QR הנוכחי
 let clientReady = false; // האם הבוט מחובר באמת
 
@@ -437,7 +439,7 @@ http.createServer((req, res) => {
     req.on('end', () => {
       const params = new URLSearchParams(body);
       const pass = params.get('pass') || '';
-      if (pass === CRM_PASS) {
+      if (CRM_PASS && pass === CRM_PASS) {
         // הצלחה — אפס ניסיונות, הגדר cookie
         loginAttempts.delete(ip);
         setSessionCookie(res);
@@ -859,7 +861,7 @@ http.createServer((req, res) => {
   // כתובת טונל נוכחית
   if (url.pathname === '/tunnel') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    const crmUrl = publicTunnelUrl ? publicTunnelUrl + '/crm?pass=juliet2026' : 'ממתין לטונל...';
+    const crmUrl = publicTunnelUrl ? publicTunnelUrl + '/crm' : 'ממתין לטונל...';
     res.end(`<html dir="rtl"><body style="background:#0a0a0a;color:#e0d5c0;font-family:Arial;padding:30px;direction:rtl">
       <h2 style="color:#c8a84b">🌐 Cloudflare Tunnel</h2>
       <p style="margin:10px 0">סטטוס: ${publicTunnelUrl ? '✅ פעיל' : '⏳ מתחבר...'}</p>
@@ -2367,7 +2369,7 @@ async function handleJulietCommand(message) {
       `\`מחיר 05XXXXXXXX 1200\`\n\n` +
 
       `📋 *CRM מלא:*\n` +
-      `https://juliet-bot-production.up.railway.app/crm?pass=juliet2026`
+      `https://juliet-bot-production.up.railway.app/crm`
     );
     return;
   }

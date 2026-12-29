@@ -15,7 +15,7 @@
 
 ### URL-ים חשובים
 - בוט: `https://juliet-bot-production.up.railway.app`
-- CRM: `https://juliet-bot-production.up.railway.app/crm?pass=juliet2026`
+- CRM: `https://juliet-bot-production.up.railway.app/crm`
 - QR: `https://juliet-bot-production.up.railway.app/qr`
 - סטטוס: `https://juliet-bot-production.up.railway.app/status`
 - Reset session: `https://juliet-bot-production.up.railway.app/reset-session`
@@ -96,7 +96,7 @@
 | נושא | החלטה |
 |------|--------|
 | שפה | עברית בכל הממשקים |
-| סיסמת CRM | `juliet2026` |
+| סיסמת CRM | משתנה `CRM_PASSWORD` ב-Railway בלבד |
 | מספר ג'ולייט | `972586210365` |
 | שמירת נתונים | `/data/customers.json` על Railway Volume |
 | Timezone | Israel (UTC+3) — `Date.UTC(yr, mo-1, dy, hr-3, mn, 0)` |
